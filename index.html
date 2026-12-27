@@ -29,14 +29,20 @@ footer{padding-top:1rem;padding-bottom:3rem}
 @media(max-width:600px){dl div{grid-template-columns:1fr;gap:.3rem}.path{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 input,select{font:inherit;padding:.4rem;margin-right:1rem;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:4px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+dl.cards div{display:block;background:var(--card);border:0;border-top:4px solid var(--mark);border-radius:6px;padding:1.3rem}
+.cards h3{margin-bottom:.5rem}
+@media(max-width:600px){.cards{grid-template-columns:1fr}}
+.pain{list-style:none;padding:0}.pain li{font-size:1.35rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
+.offer{border:2px solid var(--blue);border-radius:8px;padding:1.4rem;margin-top:1.5rem;background:var(--card)}
 </style>
 </head>
 <body>
-<header><nav><b>Omkar G</b><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
+<header><nav><b>Omkar G</b><a href="#services">How I can help</a><a href="#contact">Contact</a></nav></header>
 <main>
-<h1>Turn early interest into paying customers.</h1>
-<p>I’m a strategy consultant helping businesses turn AI and market insight into practical decisions, better operations and growth.</p>
-<a class="cta" href="#contact">Start a conversation</a>
+<h1>Focused growth for early-phase founders.</h1>
+<p>I’m an AI strategy consultant helping early-phase founders turn market insight into focused growth.</p>
+<a class="cta" href="#contact">Request a 27-minute call</a>
 
 <h2>From pilot to contract</h2>
 <p>Choose the stage where your deals slow down.</p>
@@ -45,27 +51,29 @@ input,select{font:inherit;padding:.4rem;margin-right:1rem;background:var(--card)
 </div>
 <div id="out" aria-live="polite"><p>We define your ideal customer, map who uses, approves and pays, and build a focused list of target accounts.</p></div>
 
-<h2 id="services">Services</h2>
-<dl>
-<div><dt><h3>Go-to-market strategy</h3></dt><dd>Customer profile, buyer map, messaging and outreach plan.</dd></div>
-<div><dt><h3>Business insights</h3></dt><dd>Analysis of markets, customers and operations to support business decisions.</dd></div>
-<div><dt><h3>AI and digital strategy</h3></dt><dd>Use-case selection, priorities and a practical adoption roadmap.</dd></div>
-<div><dt><h3>Secondary research</h3></dt><dd>Market landscape, competitor scans and decision-ready summaries.</dd></div>
-<div><dt><h3>Prospect research</h3></dt><dd>Target account and decision-maker lists using LinkedIn Sales Navigator.</dd></div>
-</dl>
+<h2>Sound familiar?</h2>
+<ul class="pain">
+<li>“We don’t know which customers to target.”</li>
+<li>“We can’t find the right stakeholders.”</li>
+<li>“Our outreach isn’t turning into conversations.”</li>
+</ul>
+<div class="offer"><h3>Start with a free one-page buyer map</h3>
+<p>Tell me your product and target market. I’ll send back who is likely to use it, approve it and pay for it, with questions to test.</p>
+<a class="cta" href="#contact">Ask for your buyer map</a></div>
 
-<h2 id="about">About</h2>
-<p>I work on large-scale technology transformation, with a focus on AI and machine learning, generative AI and agentic AI. I connect market research with business priorities to support clear decisions.</p>
-<dl>
-<div><dt><h3>Business transformation</h3></dt><dd>Improving operations for a global insurance provider through AI-led workflows, automation, simpler processes and consistent ways of working.</dd></div>
-<div><dt><h3>Growth strategy</h3></dt><dd>Supporting global companies with go-to-market, pricing, and partner and software vendor alliance strategy.</dd></div>
-<div><dt><h3>Market intelligence</h3></dt><dd>Tracking industries and competitors through market analysis and deep-dive research.</dd></div>
-<div><dt><h3>AI ecosystem research</h3></dt><dd>Studying generative AI startups and technologies including language processing, computer vision and decision AI, and applying current best practice.</dd></div>
+<h2 id="services">How I can help</h2>
+<dl class="cards">
+<div><dt><h3>Go-to-market strategy</h3></dt><dd>Customer profile, buyer map, messaging and outreach plan.</dd></div>
+<div><dt><h3>Growth strategy</h3></dt><dd>Pricing and software partner alliances that support your next stage.</dd></div>
+<div><dt><h3>Business insights</h3></dt><dd>Analysis of customers and operations to support business decisions.</dd></div>
+<div><dt><h3>Market intelligence</h3></dt><dd>Market landscape, competitor scans and decision-ready summaries.</dd></div>
+<div><dt><h3>AI ecosystem research</h3></dt><dd>Generative AI startups and technologies, and what is practical to adopt.</dd></div>
+<div><dt><h3>Prospect research</h3></dt><dd>Target account and decision-maker lists using LinkedIn Sales Navigator.</dd></div>
 </dl>
 
 <h2 id="contact">Contact</h2>
 <p>Tell me what you’re selling, who you want to sell it to and where you’re stuck.</p>
-<h3>Request a 20-minute call</h3>
+<h3>Request a 27-minute call</h3>
 <p>Pick a preferred day and time (India time). Then send me the message on LinkedIn, and I’ll confirm.</p>
 <p><label>Date <input type="date" id="day"></label> <label>Time <select id="time"><option>10:00</option><option>12:00</option><option>15:00</option><option>18:00</option><option>20:00</option><option>21:30</option></select></label></p>
 <p><button class="cta" id="req" style="border:0;cursor:pointer">Create my request</button></p>
@@ -82,7 +90,7 @@ const B=[...document.querySelectorAll('.path button')];
 B.forEach((b,i)=>b.onclick=()=>{B.forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelector('#out p').textContent=T[i]});
 const D=document.getElementById('day');D.min=new Date(Date.now()+864e5).toISOString().slice(0,10);
 document.getElementById('req').onclick=()=>{const m=document.getElementById('msg');if(!D.value||D.value<D.min){m.textContent='Please choose a future date.';return}
-const t='Hi Omkar, could we have a 20-minute call on '+D.value+' at '+document.getElementById('time').value+' India time?';
+const t='Hi Omkar, could we have a 27-minute call on '+D.value+' at '+document.getElementById('time').value+' India time?';
 m.textContent=t+' (Copy this and send it on LinkedIn using the link below.)';try{navigator.clipboard.writeText(t).catch(()=>{})}catch(e){}};
 </script>
 </body>
