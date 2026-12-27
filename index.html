@@ -42,7 +42,7 @@ dl.cards div{display:block;background:var(--card);border:0;border-top:4px solid 
 <main>
 <h1>Focused growth for early-phase founders.</h1>
 <p>I’m an AI strategy consultant helping early-phase founders turn market insight into focused growth.</p>
-<a class="cta" href="#contact">Request a 27-minute call</a>
+<a class="cta" href="#contact">Book a 30-minute call</a>
 
 <h2>From pilot to contract</h2>
 <p>Choose the stage where your deals slow down.</p>
@@ -73,11 +73,9 @@ dl.cards div{display:block;background:var(--card);border:0;border-top:4px solid 
 
 <h2 id="contact">Contact</h2>
 <p>Tell me what you’re selling, who you want to sell it to and where you’re stuck.</p>
-<h3>Request a 27-minute call</h3>
-<p>Pick a preferred day and time (India time). Then send me the message on LinkedIn, and I’ll confirm.</p>
-<p><label>Date <input type="date" id="day"></label> <label>Time <select id="time"><option>10:00</option><option>12:00</option><option>15:00</option><option>18:00</option><option>20:00</option><option>21:30</option></select></label></p>
-<p><button class="cta" id="req" style="border:0;cursor:pointer">Create my request</button></p>
-<p id="msg" style="user-select:all;color:var(--ink)" aria-live="polite"></p>
+<h3>Book a 30-minute call</h3>
+<p>Choose an open time in my Google Calendar.</p>
+<p><a class="cta" href="https://calendar.app.google/eArDx6zk1NMfj4rd9" target="_blank" rel="noopener">Book a 30-minute call</a></p>
 <p id="links"><a href="https://www.linkedin.com/in/omkargalgalikar999/">View my LinkedIn</a></p>
 </main>
 <footer><p>© 2026 Omkar G</p></footer>
@@ -88,10 +86,6 @@ if(EMAIL||LINKEDIN){document.getElementById('links').innerHTML=(EMAIL?'<a class=
 const T=["We define your ideal customer, map who uses, approves and pays, and build a focused list of target accounts.","We agree the scope, success measures, decision date and what happens if the pilot works.","We turn pilot results into a simple return-on-investment case your buyer can share internally.","We set out pricing, objections, security questions and the next step with each decision-maker."];
 const B=[...document.querySelectorAll('.path button')];
 B.forEach((b,i)=>b.onclick=()=>{B.forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelector('#out p').textContent=T[i]});
-const D=document.getElementById('day');D.min=new Date(Date.now()+864e5).toISOString().slice(0,10);
-document.getElementById('req').onclick=()=>{const m=document.getElementById('msg');if(!D.value||D.value<D.min){m.textContent='Please choose a future date.';return}
-const t='Hi Omkar, could we have a 27-minute call on '+D.value+' at '+document.getElementById('time').value+' India time?';
-m.textContent=t+' (Copy this and send it on LinkedIn using the link below.)';try{navigator.clipboard.writeText(t).catch(()=>{})}catch(e){}};
 </script>
 </body>
 </html>
